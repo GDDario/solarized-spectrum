@@ -2,7 +2,7 @@
 
 Solarized Spectrum is a theme, intended for the Obsidian Community theme directory. Creating this repository does not constitute directory approval.
 
-- [ ] Obtain explicit, publicly verifiable permission from the upstream maintainer to list this derivative as a separate theme. Record the public response URL here and in the README. Permission is pending until the maintainer actually grants it.
+- [ ] Obtain explicit, publicly verifiable permission from the upstream maintainer to list this derivative as a separate theme. Record the public response URL here and in the README. Permission is pending until the maintainer actually grants it. Public request: [upstream issue #49](https://github.com/harmtemolder/obsidian-solarized/issues/49).
 - [x] Credit the original project and maintainer in the README and preserve the original MIT copyright and license notice.
 - [x] Keep Spectrum metadata and CSS at the repository root.
 - [ ] Test both modes in Obsidian: editor, reading view, settings, Canvas, graph, links, callouts, tasks, search and optional Style Settings controls.

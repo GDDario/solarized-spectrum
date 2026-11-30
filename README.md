@@ -56,7 +56,7 @@ Theme source code is licensed under the [MIT License](LICENSE). Original copyrig
 
 ## Community directory status
 
-This theme has not been submitted to or approved for the Obsidian Community directory. Public permission from the upstream maintainer is being requested before submission. See [the publication checklist](docs/PUBLISHING.md).
+This theme has not been submitted to or approved for the Obsidian Community directory. Public permission from the upstream maintainer was requested in [upstream issue #49](https://github.com/harmtemolder/obsidian-solarized/issues/49) and is pending. This request does not constitute permission or directory approval. See [the publication checklist](docs/PUBLISHING.md).
 
 ## Upstream history
 
