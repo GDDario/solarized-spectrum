@@ -1,57 +1,63 @@
-# Solarized for Obsidian
+# Solarized Spectrum
 
-> ☯️ Precision colors for machines and people
+An accent-forward Solarized theme for [Obsidian](https://obsidian.md). It keeps Ethan Schoonover's canonical Solarized light and dark foundations, then assigns the full palette clear semantic roles instead of reducing the interface to one accent.
 
-This is a recolor for [Obsidian](https://obsidian.md/) based on [Ethan Schoonover's Solarized color scheme](https://ethanschoonover.com/solarized/). Works as of Obsidian v1.0.0[^1].
+> **Status:** early development (`0.1.0`). Test it with your vault and report visual issues before relying on it in a production workflow.
 
-If anything is not working for you, please let me know [here](https://github.com/harmtemolder/obsidian-solarized/issues).
+## Color language
 
-[^1]: Older versions of Obsidian might still be able to use the old `obsidian.css`, but there won't be any support going forward.
+| Role | Solarized color | Used for |
+| --- | --- | --- |
+| Primary interaction | Blue | internal links, selection, active navigation |
+| Secondary interaction | Cyan | hover states, top-level headings, inline code |
+| Success | Green | completed tasks, success callouts, keywords |
+| Information | Blue | note and info callouts |
+| Attention | Yellow / orange | highlights, warnings |
+| Strong emphasis | Yellow | bold text; intentionally distinct from headings |
+| Destructive / unresolved | Red | danger callouts, unresolved links |
+| Secondary / metadata | Violet | external links, tags, properties |
+| Emphasis | Magenta | lower-level headings and values |
 
-## About Solarized
+This is deliberately inspired by Tokyo Night's semantic use of accents, but it does **not** reuse Tokyo Night's palette or styling.
 
-Some outtakes from [Ethan Schoonover's full write-up](https://ethanschoonover.com/solarized/#features):
+## Install locally
 
-> Solarized reduces _brightness contrast_ but, unlike many low contrast colorschemes, retains _contrasting hues_ (based on colorwheel relations) for syntax highlighting readability.
+1. Copy this directory to `<your-vault>/.obsidian/themes/Solarized Spectrum/`.
+2. In Obsidian, open **Settings → Appearance → Themes**.
+3. Select **Solarized Spectrum**.
+4. To switch light/dark, use Obsidian's appearance setting. Both modes are included in one theme.
 
-> Solarized retains the same selective contrast relationships and overall feel when switching between the light and dark background modes. A _lot_ of thought, planning and testing has gone into making both modes feel like part of a unified colorscheme.
+During development, leave the directory in your vault's themes folder and reload Obsidian with `Ctrl/Cmd+R` after saving `theme.css`.
 
-> The monotones have symmetric CIELAB lightness differences, so switching from dark to light mode retains the same perceived contrast in brightness between each value. Each mode is equally readable. The accent colors are based off specific colorwheel relations and subsequently translated to CIELAB to ensure perceptual uniformity in terms of lightness.
+## Customize
 
-## Features
+If the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin is installed, use its **Solarized Spectrum** panel to change the primary accent or disable the active-line highlight. The defaults are Solarized blue and a subtle active-line highlight.
 
-- This theme respects Obsidian's accent color setting, so you can set that to any of [Solarized's accent colors](https://ethanschoonover.com/solarized/#the-values). This is then used to color UI elements and checkboxes, among others.
-- It also works with [obsidian-dynamic-highlights](https://github.com/nothingislost/obsidian-dynamic-highlights).
-- It colors the vim mode shown in the status bar by [obsidian-vimrc-support](https://github.com/esm7/obsidian-vimrc-support). This works best if you set the display prompt in that plugin's settings to `NORMAL`, `INSERT`, etc. instead of the traffic light emoji.
-- You can tweak any of the colors using [obsidian-style-settings](https://github.com/mgmeyers/obsidian-style-settings).
-  - Note that this does not override Obsidian's built-in accent color (see _Appearance_ > _Accent color_)
+## Project structure
 
-## Screenshots
-
-### Light
-
-![Solarized light for Obsidian](./screenshot-light.png)
-
-### Dark
-
-![Solarized dark for Obsidian](./screenshot-dark.png)
-
-## How to install
-
-Find this theme in the Obsidian's community themes browser under Settings > Appearance > Themes. If that doesn't work, double-check if you are running the latest version of Obsidian.
-
-## How to develop
-
-Make changes in the `scss` files (not the `theme.css` file) and compile `theme.scss` into `theme.css` using something like [dart-sass](https://sass-lang.com/dart-sass/):
-
-```sh
-sass theme.scss theme.css
+```text
+manifest.json  Theme metadata required by Obsidian
+theme.css      All palette variables and component styling
 ```
 
-Add `--watch` if you want.
+## Development checklist
 
-I use the `.vscode/tasks.json` to compile with <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>B</kbd> in [VSCodium](https://github.com/VSCodium/vscodium#readme).
+- Test both light and dark modes.
+- Check readability in editor, reading view, Settings, Canvas, graph view, and Community Plugins.
+- Test common plugins that render code, tables, callouts, tags, and Dataview output.
+- Use Obsidian's developer tools to inspect components before adding selector-specific rules.
+- Keep overrides variable-first; use component selectors only where a variable cannot express the design.
 
-Don't forget to update the version number in `manifest.json`.
+## Attribution and licensing
 
-You can add a tag to a commit with `git tag v1.0.10`. Then `git push origin main --tags`.
+The Solarized color palette was created by [Ethan Schoonover](https://ethanschoonover.com/solarized/). Solarized Spectrum is a derivative of the [Obsidian Solarized theme](https://github.com/harmtemolder/obsidian-solarized), maintained by [harmtemolder](https://github.com/harmtemolder), whose source license credits Steven Martin. The original theme was used as the base during development with Codex; this project does not claim an independent implementation. GDDario maintains the Spectrum changes described above.
+
+Theme source code is licensed under the [MIT License](LICENSE). Original copyright and license notices are retained alongside the copyright for the Spectrum modifications.
+
+## Community directory status
+
+This theme has not been submitted to or approved for the Obsidian Community directory. Public permission from the upstream maintainer is being requested before submission. See [the publication checklist](docs/PUBLISHING.md).
+
+## Upstream history
+
+The Git history retains the original Solarized project. Its changelog is preserved in [docs/UPSTREAM_CHANGELOG.md](docs/UPSTREAM_CHANGELOG.md). Spectrum uses `theme.css` directly; the inherited Sass build files and upstream screenshots were removed to avoid overwriting Spectrum changes or displaying previews of the original theme.

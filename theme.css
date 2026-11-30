@@ -1,440 +1,301 @@
-.theme-dark,
-.theme-light {
-  /* Overwrite default theme colors */
-  --base03: rgb(0, 43, 54);
-  --base02: rgb(7, 54, 66);
-  --base01: rgb(88, 110, 117);
-  --base00: rgb(101, 123, 131);
-  --base0: rgb(131, 148, 150);
-  --base1: rgb(147, 161, 161);
-  --base2: rgb(238, 232, 213);
-  --base3: rgb(253, 246, 227);
-  --color-yellow: rgb(181, 137, 0);
-  --color-yellow-rgb: 181, 137, 0;
-  --color-orange: rgb(203, 75, 22);
-  --color-orange-rgb: 203, 75, 22;
-  --color-red: rgb(220, 50, 47);
-  --color-red-rgb: 220, 50, 47;
-  --color-pink: rgb(211, 54, 130);
-  --color-pink-rgb: 211, 54, 130;
-  --color-purple: rgb(108, 113, 196);
-  --color-purple-rgb: 108, 113, 196;
-  --color-blue: rgb(38, 139, 210);
-  --color-blue-rgb: 38, 139, 210;
-  --color-cyan: rgb(42, 161, 152);
-  --color-cyan-rgb: 42, 161, 152;
-  --color-green: rgb(133, 153, 0);
-  --color-green-rgb: 133, 153, 0;
-  --accent-h: 17.5690607735deg;
-  --accent-s: 80.4444444444%;
-  --accent-l: 44.1176470588%;
-}
+/*
+Solarized Spectrum for Obsidian
+https://github.com/GDDario/solarized-spectrum
 
-/* Settings for the Style Settings plugin. Leave in _colors.scss because
-it relies on the $tones and $colors maps. */
-/*! @settings
-name: Solarized Theme Settings
-id: solarized-theme-settings
+Solarized's original sixteen colors, assigned semantic UI roles so that
+color communicates meaning without making the interface visually noisy.
+*/
+
+/* @settings
+name: Solarized Spectrum
+id: solarized-spectrum
 settings:
-  - id: disable-active-line-highlight
-    title: Disable active line highlight
-    description: "By default Solarized highlights the active line. This setting lets you disable that behavior."
+  -
+    id: spectrum-accent
+    title: Primary accent
+    description: Used for selection, active controls, and internal links.
+    type: variable-select
+    default: blue
+    options:
+      -
+        label: Solarized blue
+        value: var(--solarized-blue)
+      -
+        label: Solarized cyan
+        value: var(--solarized-cyan)
+      -
+        label: Solarized violet
+        value: var(--solarized-violet)
+  -
+    id: spectrum-no-active-line
+    title: Disable editor active-line highlight
     type: class-toggle
     default: false
-  - id: tones
-    title: Base Tones
-    type: heading
-    level: 2
-    collapsed: true
-  - id: base03
-    title: base03
-    type: variable-color
-    format: rgb
-    default: rgb(0 43 54)
-  - id: base02
-    title: base02
-    type: variable-color
-    format: rgb
-    default: rgb(7 54 66)
-  - id: base01
-    title: base01
-    type: variable-color
-    format: rgb
-    default: rgb(88 110 117)
-  - id: base00
-    title: base00
-    type: variable-color
-    format: rgb
-    default: rgb(101 123 131)
-  - id: base0
-    title: base0
-    type: variable-color
-    format: rgb
-    default: rgb(131 148 150)
-  - id: base1
-    title: base1
-    type: variable-color
-    format: rgb
-    default: rgb(147 161 161)
-  - id: base2
-    title: base2
-    type: variable-color
-    format: rgb
-    default: rgb(238 232 213)
-  - id: base3
-    title: base3
-    type: variable-color
-    format: rgb
-    default: rgb(253 246 227)
-  - id: accents
-    description: "NB This does not override Obsidian's built-in accent color (see Appearance > Accent color)"
-    title: Accent Colors
-    type: heading
-    level: 2
-    collapsed: true
-  - id: color-yellow
-    title: yellow
-    type: variable-color
-    format: rgb
-    default: rgb(181 137 0)
-    alt-format:
-    - id: color-yellow-rgb
-      format: rgb-values
-  - id: color-orange
-    title: orange
-    type: variable-color
-    format: rgb
-    default: rgb(203 75 22)
-    alt-format:
-    - id: color-orange-rgb
-      format: rgb-values
-  - id: color-red
-    title: red
-    type: variable-color
-    format: rgb
-    default: rgb(220 50 47)
-    alt-format:
-    - id: color-red-rgb
-      format: rgb-values
-  - id: color-pink
-    title: pink
-    type: variable-color
-    format: rgb
-    default: rgb(211 54 130)
-    alt-format:
-    - id: color-pink-rgb
-      format: rgb-values
-  - id: color-purple
-    title: purple
-    type: variable-color
-    format: rgb
-    default: rgb(108 113 196)
-    alt-format:
-    - id: color-purple-rgb
-      format: rgb-values
-  - id: color-blue
-    title: blue
-    type: variable-color
-    format: rgb
-    default: rgb(38 139 210)
-    alt-format:
-    - id: color-blue-rgb
-      format: rgb-values
-  - id: color-cyan
-    title: cyan
-    type: variable-color
-    format: rgb
-    default: rgb(42 161 152)
-    alt-format:
-    - id: color-cyan-rgb
-      format: rgb-values
-  - id: color-green
-    title: green
-    type: variable-color
-    format: rgb
-    default: rgb(133 153 0)
-    alt-format:
-    - id: color-green-rgb
-      format: rgb-values
 */
-.theme-dark {
-  /* Overwrite default theme colors */
-  --color-base-00: #1e1e1e;
-  --color-base-10: #242424;
-  --color-base-20: #262626;
-  --color-base-25: var(--base03);
-  --color-base-30: var(--base02);
-  --color-base-35: var(--base02);
-  --color-base-40: var(--base0);
-  --color-base-50: #666;
-  --color-base-60: #999;
-  --color-base-70: #bababa;
-  --color-base-100: #dadada;
-  /* Background */
-  --background-primary: var(--base03);
-  --background-primary-alt: var(--base02);
-  /* Text */
-  --text-normal: var(--base0);
-  --text-muted: var(--base00);
-  --text-faint: var(--base01);
-  /* File explorer */
-  --active-bg: var(--nav-item-background-active);
-  /* Hashtags */
-  --tag-background: hsla(var(--interactive-accent-hsl), 0.2);
-}
-
-.theme-light {
-  /* Overwrite default theme colors */
-  --color-base-00: var(--base2);
-  --color-base-05: #fcfcfc;
-  --color-base-10: var(--base2);
-  --color-base-20: #f6f6f6;
-  --color-base-25: #e3e3e3;
-  --color-base-30: var(--base2);
-  --color-base-35: var(--base2);
-  --color-base-40: var(--base00);
-  --color-base-50: #ababab;
-  --color-base-60: #707070;
-  --color-base-70: #5a5a5a;
-  --color-base-100: #222222;
-  /* Background */
-  --background-primary: var(--base3);
-  --background-primary-alt: var(--base2);
-  /* Text */
-  --text-normal: var(--base00);
-  --text-muted: var(--base0);
-  --text-faint: var(--base1);
-  /* File explorer */
-  --active-bg: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.1);
-  --nav-item-background-active: var(--active-bg);
-  /* Hashtags */
-  --tag-background: hsla(var(--interactive-accent-hsl), 0.1);
-}
 
 .theme-dark,
 .theme-light {
-  /* UI elements */
-  --interactive-accent: var(--color-accent);
-  --interactive-normal: var(--background-primary-alt);
-  --interactive-hover: var(--background-primary);
-  /* Background */
-  --background-secondary: var(--background-primary);
-  --background-secondary-alt: var(--background-primary-alt);
-  /* Text */
-  --text-on-accent: var(--background-primary);
-  /* Headings */
-  --text-title: var(--color-cyan);
-  --heading-formatting: var(--text-title);
-  --h1-color: var(--text-title);
-  --h2-color: var(--text-title);
-  --h3-color: var(--text-title);
-  --h4-color: var(--text-title);
-  --h5-color: var(--text-title);
-  --h6-color: var(--text-title);
-  /* Links */
-  --link-color: var(--color-blue);
-  --link-color-hover: var(--link-color);
+  /* Ethan Schoonover's canonical Solarized palette. */
+  --solarized-base03: #002b36;
+  --solarized-base02: #073642;
+  --solarized-base01: #586e75;
+  --solarized-base00: #657b83;
+  --solarized-base0: #839496;
+  --solarized-base1: #93a1a1;
+  --solarized-base2: #eee8d5;
+  --solarized-base3: #fdf6e3;
+  --solarized-yellow: #b58900;
+  --solarized-orange: #cb4b16;
+  --solarized-red: #dc322f;
+  --solarized-magenta: #d33682;
+  --solarized-violet: #6c71c4;
+  --solarized-blue: #268bd2;
+  --solarized-cyan: #2aa198;
+  --solarized-green: #859900;
+
+  /* Semantic spectrum: each color has a consistent job. */
+  --color-red: var(--solarized-red);
+  --color-orange: var(--solarized-orange);
+  --color-yellow: var(--solarized-yellow);
+  --color-green: var(--solarized-green);
+  --color-cyan: var(--solarized-cyan);
+  --color-blue: var(--solarized-blue);
+  --color-purple: var(--solarized-violet);
+  --color-pink: var(--solarized-magenta);
+  --color-red-rgb: 220, 50, 47;
+  --color-orange-rgb: 203, 75, 22;
+  --color-yellow-rgb: 181, 137, 0;
+  --color-green-rgb: 133, 153, 0;
+  --color-cyan-rgb: 42, 161, 152;
+  --color-blue-rgb: 38, 139, 210;
+  --color-purple-rgb: 108, 113, 196;
+  --color-pink-rgb: 211, 54, 130;
+
+  --spectrum-accent: var(--solarized-blue);
+  --spectrum-accent-hover: var(--solarized-cyan);
+  --spectrum-selection: color-mix(in srgb, var(--spectrum-accent) 25%, transparent);
+  --spectrum-active-line: color-mix(in srgb, var(--spectrum-cyan-surface) 55%, transparent);
+  --spectrum-cyan-surface: var(--solarized-base02);
+  --spectrum-warm-surface: var(--solarized-base2);
+
+  --interactive-accent: var(--spectrum-accent);
+  --interactive-accent-hover: var(--spectrum-accent-hover);
+  --interactive-accent-hsl: 205, 70%, 49%;
+  --text-accent: var(--spectrum-accent);
+  --text-accent-hover: var(--spectrum-accent-hover);
+  --text-on-accent: var(--solarized-base3);
+  --text-selection: var(--spectrum-selection);
+  --text-highlight-bg: color-mix(in srgb, var(--solarized-yellow) 56%, transparent);
+  --text-highlight-bg-active: color-mix(in srgb, var(--solarized-orange) 52%, transparent);
+
+  --link-color: var(--solarized-blue);
+  --link-color-hover: var(--solarized-cyan);
+  --link-external-color: var(--solarized-violet);
+  --link-external-color-hover: var(--solarized-magenta);
+  --link-unresolved-color: var(--solarized-red);
+  --link-unresolved-opacity: 0.85;
   --link-decoration: none;
   --link-decoration-hover: underline;
-  --link-external-color: var(--color-purple);
-  --link-external-color-hover: var(--link-external-color);
-  --link-external-decoration: none;
-  --link-external-decoration-hover: underline;
-  --link-unresolved-color: var(--color-red);
-  --link-unresolved-color-hover: var(--link-unresolved-color);
-  --link-unresolved-opacity: unset;
-  --link-unresolved-decoration-color: var(--link-unresolved-color);
-  /* Code */
+
+  --h1-color: var(--solarized-cyan);
+  --h2-color: var(--solarized-blue);
+  --h3-color: var(--solarized-violet);
+  --h4-color: var(--solarized-magenta);
+  --h5-color: var(--solarized-orange);
+  --h6-color: var(--solarized-green);
+  --heading-formatting: var(--text-faint);
+  /* Warm emphasis stays visually separate from the cool heading spectrum. */
+  --bold-color: var(--solarized-yellow);
+
+  --checkbox-color: var(--solarized-green);
+  --checkbox-color-hover: var(--solarized-cyan);
+  --checkbox-border-color: var(--solarized-base01);
+  --checkbox-border-color-hover: var(--solarized-green);
+  --checklist-done-color: var(--text-muted);
+  --tag-color: var(--solarized-violet);
+  --tag-background: color-mix(in srgb, var(--solarized-violet) 14%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--solarized-violet) 25%, transparent);
+  --tag-radius: 4px;
+
   --code-normal: var(--text-normal);
-  --code-comment: var(--color-cyan);
-  --code-function: var(--color-blue);
-  --code-important: var(--color-orange);
-  --code-keyword: var(--color-green);
-  --code-operator: var(--code-normal);
-  --code-property: var(--code-normal);
-  --code-punctuation: var(--code-normal);
-  --code-string: var(--color-cyan);
-  --code-tag: var(--color-red);
-  --code-value: var(--color-pink);
-  /* Tables */
-  --table-header-size: inherit;
-  --table-header-weight: var(--font-bold);
-  --table-header-color: inherit;
-  /* Highlights */
-  --text-highlight-bg: var(--color-accent);
-  --text-highlight-bg-active: var(--color-accent);
-  /* Checkboxes in reading view */
-  --checkbox-border-color: var(--interactive-accent);
-  --checkbox-border-color-hover: var(--interactive-accent-hover);
-  /* Hashtags */
-  --tag-padding-x: var(--tag-padding-y);
-  --tag-color: var(--color-accent);
-  /* Focus border */
-  --background-modifier-border-focus: var(--interactive-accent);
+  --code-comment: var(--solarized-base01);
+  --code-function: var(--solarized-blue);
+  --code-important: var(--solarized-orange);
+  --code-keyword: var(--solarized-green);
+  --code-operator: var(--solarized-cyan);
+  --code-property: var(--solarized-cyan);
+  --code-punctuation: var(--text-muted);
+  --code-string: var(--solarized-cyan);
+  --code-tag: var(--solarized-red);
+  --code-value: var(--solarized-magenta);
 }
 
-.cm-s-obsidian {
-  /* Checkboxes */
-  /* Links */
-  /* Tables */
-  /* Search results */
-  /* Code */
-  /* Highlights */
-}
-.cm-s-obsidian span.cm-formatting-task {
-  color: var(--checkbox-color);
-}
-.cm-s-obsidian span.cm-formatting-link {
-  color: var(--link-color);
-}
-.cm-s-obsidian span.cm-formatting-link.cm-strikethrough {
-  text-decoration-line: line-through;
-}
-.cm-s-obsidian span.cm-link {
-  color: var(--link-external-color) !important;
-}
-.cm-s-obsidian span.cm-url.cm-strikethrough {
-  text-decoration-line: line-through;
-}
-.cm-s-obsidian .HyperMD-table-row-0 {
-  font-weight: var(--font-bold);
-}
-.cm-s-obsidian span.obsidian-search-match-highlight {
-  box-shadow: unset;
-  mix-blend-mode: unset;
-  border-radius: unset;
-  background: var(--color-green);
-  color: var(--text-on-accent);
-  padding: 2px 0;
-}
-.cm-s-obsidian span.cm-comment {
-  color: var(--code-comment);
-}
-.cm-s-obsidian span.cm-inline-code {
-  padding: 2px 0;
-}
-.cm-s-obsidian span.cm-formatting-highlight,
-.cm-s-obsidian span.cm-highlight {
-  color: var(--text-on-accent);
-  padding: 2px 0;
+.theme-dark {
+  --color-base-00: var(--solarized-base03);
+  --color-base-05: #052f3a;
+  --color-base-10: var(--solarized-base02);
+  --color-base-20: #0c414d;
+  --color-base-25: #164c57;
+  --color-base-30: var(--solarized-base01);
+  --color-base-35: #71858a;
+  --color-base-40: var(--solarized-base00);
+  --color-base-50: var(--solarized-base0);
+  --color-base-60: var(--solarized-base1);
+  --color-base-70: #b5c0bd;
+  --color-base-100: var(--solarized-base2);
+  --background-primary: var(--solarized-base03);
+  --background-primary-alt: var(--solarized-base02);
+  --background-secondary: var(--solarized-base02);
+  --background-secondary-alt: #0c414d;
+  --background-modifier-border: color-mix(in srgb, var(--solarized-base01) 55%, transparent);
+  --background-modifier-hover: color-mix(in srgb, var(--solarized-base01) 26%, transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--solarized-blue) 22%, transparent);
+  --background-modifier-border-focus: var(--spectrum-accent);
+  --text-normal: var(--solarized-base0);
+  --text-muted: var(--solarized-base00);
+  --text-faint: var(--solarized-base01);
+  --text-on-accent: var(--solarized-base03);
 }
 
-/* More code */
-.cm-def {
-  color: var(--code-function);
+.theme-light {
+  --color-base-00: var(--solarized-base3);
+  --color-base-05: #faf3df;
+  --color-base-10: var(--solarized-base2);
+  --color-base-20: #e6dfcb;
+  --color-base-25: #d8d1bc;
+  --color-base-30: var(--solarized-base1);
+  --color-base-35: #879795;
+  --color-base-40: var(--solarized-base00);
+  --color-base-50: var(--solarized-base01);
+  --color-base-60: #4b6067;
+  --color-base-70: #3a4e54;
+  --color-base-100: var(--solarized-base03);
+  --background-primary: var(--solarized-base3);
+  --background-primary-alt: var(--solarized-base2);
+  --background-secondary: #f7f0dd;
+  --background-secondary-alt: var(--solarized-base2);
+  --background-modifier-border: color-mix(in srgb, var(--solarized-base1) 60%, transparent);
+  --background-modifier-hover: color-mix(in srgb, var(--solarized-base1) 28%, transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--solarized-blue) 16%, transparent);
+  --background-modifier-border-focus: var(--spectrum-accent);
+  --text-normal: var(--solarized-base00);
+  --text-muted: var(--solarized-base01);
+  --text-faint: var(--solarized-base1);
+  --text-on-accent: var(--solarized-base3);
+  --spectrum-cyan-surface: var(--solarized-base2);
 }
 
-.cm-atom {
-  color: var(--code-value);
+/* Navigation, tabs, and controls: blue indicates location and focus. */
+.workspace-tab-header.is-active,
+.workspace-tab-header.is-active:hover {
+  box-shadow: inset 0 -2px var(--spectrum-accent);
 }
 
-.cm-hmd-frontmatter.cm-hmd-frontmatter.cm-atom,
-.cm-hmd-frontmatter.cm-hmd-frontmatter.cm-def {
-  color: var(--interactive-accent);
+.nav-file-title.is-active,
+.nav-folder-title.is-active,
+.suggestion-item.is-selected,
+.menu-item.is-selected {
+  background-color: color-mix(in srgb, var(--spectrum-accent) 16%, transparent);
+  color: var(--text-normal);
 }
 
-/* Search results */
-.is-flashing {
-  border-radius: unset;
-  --code-normal: var(--text-highlight-bg);
-  --link-color: var(--text-on-accent);
-  --link-color-hover: var(--background-primary-alt);
-  --link-decoration: underline;
-  --link-decoration-hover: none;
-  --link-external-color: var(--text-on-accent);
-  --link-external-color-hover: var(--background-primary-alt);
-  --link-external-decoration: underline;
-  --link-external-decoration-hover: none;
+.nav-file-title.is-active .nav-file-title-content {
+  color: var(--spectrum-accent);
 }
 
-.search-result-file-matched-text {
-  color: var(--text-on-accent);
-  padding: 2px 0;
+.clickable-icon:hover,
+.workspace-tab-header:hover .workspace-tab-header-inner-icon {
+  color: var(--spectrum-accent-hover);
 }
 
-.markdown-rendered {
-  /* Unresolved links in preview mode */
-  /* Highlights in preview mode */
-}
-.markdown-rendered .internal-link.is-unresolved:hover {
-  color: var(--link-unresolved-color-hover);
-  text-decoration-color: var(--link-unresolved-color-hover);
-}
-.markdown-rendered mark {
+button.mod-cta {
+  background-color: var(--spectrum-accent);
   color: var(--text-on-accent);
 }
 
-/* Highlight current line */
-body:not(.disable-active-line-highlight) .cm-active {
-  background: var(--active-bg);
-}
-body:not(.disable-active-line-highlight) .cm-active.cm-gutterElement {
-  color: var(--color-accent);
+button.mod-cta:hover {
+  background-color: var(--spectrum-accent-hover);
 }
 
-/* Hashtags */
-.cm-hashtag.cm-hashtag-begin, .cm-hashtag.cm-hashtag-end {
-  border: unset;
-  border-radius: unset;
+/* Editor and reading view. */
+body:not(.spectrum-no-active-line) .cm-active {
+  background-color: var(--spectrum-active-line);
 }
 
-/* https://github.com/nothingislost/obsidian-dynamic-highlights */
-.cm-current-word,
-.cm-matched-word,
-.cm-current-string,
-.cm-matched-string {
-  background: var(--color-yellow);
+.cm-active.cm-line,
+.cm-active.cm-gutterElement {
+  border-radius: 3px;
+}
+
+.cm-s-obsidian .cm-header-1,
+.markdown-rendered h1 { color: var(--h1-color); }
+.cm-s-obsidian .cm-header-2,
+.markdown-rendered h2 { color: var(--h2-color); }
+.cm-s-obsidian .cm-header-3,
+.markdown-rendered h3 { color: var(--h3-color); }
+.cm-s-obsidian .cm-header-4,
+.markdown-rendered h4 { color: var(--h4-color); }
+.cm-s-obsidian .cm-header-5,
+.markdown-rendered h5 { color: var(--h5-color); }
+.cm-s-obsidian .cm-header-6,
+.markdown-rendered h6 { color: var(--h6-color); }
+
+.cm-s-obsidian .cm-link,
+.cm-s-obsidian .cm-url { color: var(--link-external-color); }
+.cm-s-obsidian .cm-hmd-internal-link { color: var(--link-color); }
+.cm-s-obsidian .cm-strong,
+.markdown-rendered strong,
+.markdown-rendered b {
+  color: var(--bold-color);
+}
+.cm-s-obsidian .cm-comment { color: var(--code-comment); }
+.cm-s-obsidian .cm-string { color: var(--code-string); }
+.cm-s-obsidian .cm-keyword { color: var(--code-keyword); }
+.cm-s-obsidian .cm-atom,
+.cm-s-obsidian .cm-number { color: var(--code-value); }
+
+.markdown-rendered mark,
+.cm-s-obsidian .cm-highlight {
   color: var(--text-on-accent);
-  text-decoration: none;
-  padding: 2px 0;
+  border-radius: 2px;
+  padding: 0 0.12em;
 }
 
-/* File explorer */
-.is-flashing {
-  color: var(--text-on-accent) !important;
+.markdown-rendered code,
+.cm-s-obsidian .cm-inline-code {
+  background-color: color-mix(in srgb, var(--solarized-cyan) 12%, transparent);
+  color: var(--solarized-cyan);
+  border-radius: 3px;
 }
 
-.workspace-leaf.mod-active .nav-folder.has-focus > .nav-folder-title,
-.workspace-leaf.mod-active .nav-file.has-focus > .nav-file-title {
-  box-shadow: 0 0 0 2px var(--color-accent);
+.markdown-rendered pre,
+.HyperMD-codeblock {
+  border-left: 3px solid var(--solarized-violet);
 }
 
-/* Community theme and plugin browsers */
-.community-item:hover {
-  border-color: var(--color-accent);
-}
-.community-item .suggestion-highlight {
+/* Callouts get semantic color rather than a single generic accent. */
+.callout { border-left-width: 3px; }
+.callout[data-callout="note"], .callout[data-callout="info"] { --callout-color: var(--color-blue-rgb); }
+.callout[data-callout="tip"], .callout[data-callout="success"] { --callout-color: var(--color-green-rgb); }
+.callout[data-callout="warning"], .callout[data-callout="caution"] { --callout-color: var(--color-orange-rgb); }
+.callout[data-callout="danger"], .callout[data-callout="failure"], .callout[data-callout="bug"] { --callout-color: var(--color-red-rgb); }
+.callout[data-callout="question"], .callout[data-callout="example"] { --callout-color: var(--color-purple-rgb); }
+.callout[data-callout="quote"] { --callout-color: var(--color-cyan-rgb); }
+
+/* Search, properties, and task states. */
+.search-result-file-matched-text,
+.cm-s-obsidian .obsidian-search-match-highlight {
+  background-color: color-mix(in srgb, var(--solarized-yellow) 72%, transparent);
   color: var(--text-on-accent);
-  font-weight: unset;
+  border-radius: 2px;
 }
 
-/* Vimrc Support Plugin */
-div.status-bar-item.plugin-obsidian-vimrc-support.vimrc-support-vim-mode {
-  color: var(--text-on-accent);
-}
-div.status-bar-item.plugin-obsidian-vimrc-support.vimrc-support-vim-mode[data-vim-mode=normal] {
-  background-color: var(--color-blue);
-}
-div.status-bar-item.plugin-obsidian-vimrc-support.vimrc-support-vim-mode[data-vim-mode=insert] {
-  background-color: var(--color-green);
-}
-div.status-bar-item.plugin-obsidian-vimrc-support.vimrc-support-vim-mode[data-vim-mode=visual] {
-  background-color: var(--color-pink);
-}
-div.status-bar-item.plugin-obsidian-vimrc-support.vimrc-support-vim-mode[data-vim-mode=replace] {
-  background-color: var(--red);
-}
+.metadata-property-key { color: var(--solarized-violet); }
+.metadata-property-value { color: var(--solarized-cyan); }
+.task-list-item-checkbox:checked { background-color: var(--solarized-green); }
 
-/* Mermaid */
-.mermaid tspan {
-  fill: var(--text-on-accent);
-}
-
-/* Buttons */
-@media (hover: hover) {
-  button.mod-cta:hover {
-    color: var(--interactive-accent);
-  }
-}
-
-/*# sourceMappingURL=theme.css.map */
+/* Small visual cues in data-heavy views. */
+.tree-item-self.is-clickable:hover,
+.list-item:hover { color: var(--spectrum-accent); }
+.graph-view.color-fill { color: var(--solarized-blue); }
+.graph-view.color-line { color: var(--solarized-base01); }
